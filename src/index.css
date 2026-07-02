@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS variables mirror the Tailwind tokens for any raw-CSS use. */
+:root {
+  --navy: #0f2640;
+  --navy-2: #16304d;
+  --fog: #f4f6f5;
+  --paper: #ffffff;
+  --teal: #5eadb5;
+  --teal-dim: #ddebec;
+  --ember: #e2a63b;
+  --ink: #101820;
+  --ink-soft: #4a5560;
+  --hairline: #dce3e1;
+  --hairline-dark: rgba(255, 255, 255, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--fog);
+    color: var(--ink);
+    font-family: "Public Sans", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+
+  .num {
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .section-label {
+    @apply num text-mono-label uppercase text-teal;
+  }
+
+  .card-lift {
+    transition: transform 0.25s cubic-bezier(0.22, 0.61, 0.36, 1),
+      box-shadow 0.25s cubic-bezier(0.22, 0.61, 0.36, 1),
+      border-color 0.25s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+  }
+  .card-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 2px 4px rgba(15, 38, 64, 0.05), 0 18px 40px rgba(15, 38, 64, 0.1);
+  }
+}
+
+@layer utilities {
+  .mesh-bg {
+    background-color: var(--fog);
+    background-image:
+      radial-gradient(42rem 42rem at 12% 8%, rgba(94, 173, 181, 0.28), transparent 60%),
+      radial-gradient(38rem 38rem at 88% 0%, rgba(94, 173, 181, 0.16), transparent 55%),
+      radial-gradient(46rem 46rem at 70% 40%, rgba(15, 38, 64, 0.1), transparent 60%),
+      radial-gradient(30rem 30rem at 25% 55%, rgba(221, 235, 236, 0.6), transparent 55%);
+    background-size: 160% 160%, 150% 150%, 170% 170%, 140% 140%;
+    background-position: 0% 0%, 100% 0%, 60% 40%, 20% 60%;
+    animation: mesh-drift 34s ease-in-out infinite alternate;
+  }
+
+  @keyframes mesh-drift {
+    0% {
+      background-position: 0% 0%, 100% 0%, 60% 40%, 20% 60%;
+    }
+    100% {
+      background-position: 12% 18%, 82% 12%, 44% 58%, 36% 44%;
+    }
+  }
+
+  .seg-pulse {
+    animation: seg-pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes seg-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.55;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mesh-bg {
+      animation: none;
+    }
+    .seg-pulse {
+      animation: none;
+    }
+    .card-lift {
+      transition: box-shadow 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: none;
+    }
+  }
+}
